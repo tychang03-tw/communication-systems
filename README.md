@@ -2,7 +2,7 @@
 
 **下世代行動通訊**、**行動通訊**、**數位通訊**三門課程期間的 MATLAB 模擬練習。
 
-## 下世代行動通訊（[`NexGenMobileCom/`](NexGenMobileCom/)）
+## 下世代行動通訊
 
 ISI 通道（DFE、Precoding、OFDM）、MIMO（Alamouti、ZF、MMSE、V-BLAST、空間調變）、波束成形（MVDR / MMSE）與 DOA 估計（MUSIC、Root-MUSIC、ESPRIT）。
 
@@ -115,7 +115,7 @@ ISI 通道（DFE、Precoding、OFDM）、MIMO（Alamouti、ZF、MMSE、V-BLAST�
 
 </details>
 
-## 行動通訊（[`MobileCommunication/`](MobileCommunication/)）
+## 行動通訊
 
 Rayleigh / Rician 衰落通道下的 BER，以及用 Ray tracing 估計室內路徑損耗。
 
@@ -166,7 +166,7 @@ Rayleigh / Rician 衰落通道下的 BER，以及用 Ray tracing 估計室內路
 
 </details>
 
-## 數位通訊（[`DigitalCommunication/`](DigitalCommunication/)）
+## 數位通訊
 
 數位調變（ASK / FSK / PSK / QAM）、Matched filter、BER / SER 理論與模擬比較、PSD、眼圖與 FIR / IIR 濾波器設計。
 
