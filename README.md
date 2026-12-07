@@ -1,51 +1,10 @@
 # 通訊系統模擬
 
-**行動通訊**、**下世代行動通訊**、**數位通訊**三門課程期間的 MATLAB 模擬練習。
-
-- **行動通訊**（`MobileCommunication/`）：Rayleigh / Rician 衰落通道下的 BER，以及用 Ray tracing 估計室內路徑損耗。
-- **下世代行動通訊**（`NexGenMobileCom/`）：ISI 通道（DFE、Precoding、OFDM）、MIMO（Alamouti、ZF、MMSE、V-BLAST、空間調變）、波束成形（MVDR / MMSE）與 DOA 估計（MUSIC、Root-MUSIC、ESPRIT）。
-- **數位通訊**（`DigitalCommunication/`）：數位調變（ASK / FSK / PSK / QAM）、Matched filter、BER / SER 理論與模擬比較、PSD、眼圖與 FIR / IIR 濾波器設計。
-
-每門課挑選幾個模擬結果介紹，其餘練習列在各課程最後的「完整檔案列表」（點開展開）。
-
-## 行動通訊（[`MobileCommunication/`](MobileCommunication/)）
-
-### 衰落通道下的 BPSK
-
-用三種方式產生 Rayleigh fading（`raylrnd`、二路高斯、circular symmetric complex Gaussian），並調整 LOS 權重模擬 Rician 通道，比較 BER。
-
-程式：[`BpskBer.m`](MobileCommunication/BpskBer.m)
-
-<p align="center">
-  <img src="MobileCommunication/figures/BPSK_small_scale_fading_channel.jpg" width="550" alt="BPSK 在衰落通道下的 BER">
-  <br>
-  AWGN 的 BER 隨 SNR 指數下降，Rayleigh fading 下只剩約每 10 dB 降一個數量級，三種 Rayleigh 產生方式結果一致；加入 LOS 成分的 Rician 通道落在兩者之間
-</p>
-
-### 射線追蹤
-
-50 m × 50 m 室內環境，用 image method 計算 LOS 加上 1～3 次牆面反射的接收功率，再用線性擬合估計路徑損耗斜率。
-
-程式：[`RayTracing.m`](MobileCommunication/RayTracing.m)
-
-<p align="center">
-  <img src="MobileCommunication/figures/raytracing.jpg" width="800" alt="射線追蹤：接收功率與路徑損耗斜率">
-  <br>
-  只有 LOS 時斜率為 −2（自由空間路徑損耗）；加入反射後出現多路徑造成的功率起伏，擬合斜率依序變為 −1.95、−1.83、−1.60
-</p>
-
-<details>
-<summary>完整檔案列表（3 個檔案）</summary>
-
-| 檔案 | 說明 |
-|---|---|
-| [`Rayleigh_Rician_pdf.m`](MobileCommunication/Rayleigh_Rician_pdf.m) | 由二路高斯隨機變數產生 envelope，比較 Rayleigh / Rician 的模擬 histogram 與理論 PDF |
-| [`BpskBer.m`](MobileCommunication/BpskBer.m) | BPSK 在 AWGN、Rayleigh（三種寫法）、Rician 下的 BER |
-| [`RayTracing.m`](MobileCommunication/RayTracing.m) | 室內射線追蹤，LOS + 1～3 次反射，估計路徑損耗斜率 |
-
-</details>
+**下世代行動通訊**、**行動通訊**、**數位通訊**三門課程期間的 MATLAB 模擬練習。下世代行動通訊的說明與模擬結果放在本頁；行動通訊與數位通訊放在各自資料夾的 README。
 
 ## 下世代行動通訊（[`NexGenMobileCom/`](NexGenMobileCom/)）
+
+ISI 通道（DFE、Precoding、OFDM）、MIMO（Alamouti、ZF、MMSE、V-BLAST、空間調變）、波束成形（MVDR / MMSE）與 DOA 估計（MUSIC、Root-MUSIC、ESPRIT）。
 
 ### ISI 通道
 
@@ -85,9 +44,9 @@
 
 ### 接收端波束成形
 
-20 根天線的 ULA，1 個目標訊號加 3 個干擾，比較 Delay-and-Sum、MMSE、MVDR 的波束場型。
+20 根天線的 ULA，1 個目標訊號加 3 個干擾，比較 Delay-and-Sum、MMSE、MVDR 的波束場型，以及不同 SNR 下的 MSE。
 
-程式：[`rx_beamformer_beamPattern.m`](NexGenMobileCom/rx_beamformer_beamPattern.m)（MSE 比較：[`rx_beamformer_MSE.m`](NexGenMobileCom/rx_beamformer_MSE.m)）
+程式：[`rx_beamformer_beamPattern.m`](NexGenMobileCom/rx_beamformer_beamPattern.m)
 
 <p align="center">
   <img src="NexGenMobileCom/figures/Beam_pattern.jpg" width="550" alt="Delay-and-Sum / MMSE / MVDR 波束場型">
@@ -95,9 +54,33 @@
   目標訊號在 0°（藍色直線），3 個干擾在 −45°、−40°、38°（紅色直線）。三種方法對目標方向的增益都是 1；但 MVDR 和 MMSE 會在干擾方向把增益壓到接近 0，Delay-and-Sum 只對準目標方向、不會針對干擾調整，干擾仍會從旁瓣漏進來
 </p>
 
+程式：[`rx_beamformer_MSE.m`](NexGenMobileCom/rx_beamformer_MSE.m)
+
+<p align="center">
+  <img src="NexGenMobileCom/figures/rx_beamformer_MSE.jpg" width="550" alt="Delay-and-Sum / MMSE / MVDR MSE vs. SNR">
+  <br>
+  Delay-and-Sum 不壓干擾，高 SNR 時 MSE 停在約 4×10<sup>−3</sup>；MVDR 固定目標方向增益為 1，低 SNR 時雜訊被放大而不如 MMSE，中高 SNR 兩者重疊
+</p>
+
 ### DOA 估計
 
-用 ULA 估計 4 個訊號源的方向，以同一組資料比較 Standard MUSIC（pseudo-spectrum）、Root-MUSIC（多項式求根）、ESPRIT（rotational invariance）在不同天線數下的 MSE。
+用 ULA 估計 4 個訊號源的方向。先看 MUSIC pseudo-spectrum 與 Root-MUSIC 多項式的根，再以同一組資料比較 Standard MUSIC（pseudo-spectrum）、Root-MUSIC（多項式求根）、ESPRIT（rotational invariance）在不同天線數下的 MSE。
+
+程式：[`DOA_standardMUSIC_pseudoSpectrum.m`](NexGenMobileCom/DOA_standardMUSIC_pseudoSpectrum.m)
+
+<p align="center">
+  <img src="NexGenMobileCom/figures/Pseudo_Spectrum.jpg" width="550" alt="MUSIC pseudo-spectrum">
+  <br>
+  10 根天線、SNR = 10 dB，MUSIC pseudo-spectrum 的 4 個峰值落在設定的 −43°、−28°、17°、45°
+</p>
+
+程式：[`DOA_rootMUSIC_root.m`](NexGenMobileCom/DOA_rootMUSIC_root.m)
+
+<p align="center">
+  <img src="NexGenMobileCom/figures/root.jpg" width="550" alt="Root-MUSIC 多項式的根">
+  <br>
+  Root-MUSIC 多項式的根（○）與單位圓；打 × 的是最靠近單位圓的 4 個根，由其相位換算 DOA
+</p>
 
 程式：[`DOA_compare_MSE.m`](NexGenMobileCom/DOA_compare_MSE.m)
 
@@ -132,66 +115,17 @@
 
 </details>
 
+## 行動通訊（[`MobileCommunication/`](MobileCommunication/)）
+
+Rayleigh / Rician 衰落通道下的 BER，以及用 Ray tracing 估計室內路徑損耗。
+
+→ [詳細說明與完整檔案列表](MobileCommunication/README.md)
+
 ## 數位通訊（[`DigitalCommunication/`](DigitalCommunication/)）
 
-### MAP 決策區域
+數位調變（ASK / FSK / PSK / QAM）、Matched filter、BER / SER 理論與模擬比較、PSD、眼圖與 FIR / IIR 濾波器設計。
 
-QPSK 在 AWGN 下、四個符號事前機率不相等時，依 MAP rule 計算平面上每一點的判決結果。
-
-程式：[`QPSK_decision_region.m`](DigitalCommunication/QPSK_decision_region.m)
-
-<p align="center">
-  <img src="DigitalCommunication/figures/QPSK_decision_region.jpg" width="550" alt="QPSK MAP 決策區域">
-  <br>
-  機率大的符號（上方，13/24）決策區域變大，機率小的符號（左方，1/24）區域被壓縮
-</p>
-
-### 眼圖
-
-NRZ 訊號通過不同頻寬 W 的理想低通通道，重疊 100 組隨機序列觀察 ISI。
-
-程式：[`eye_pattern.m`](DigitalCommunication/eye_pattern.m)
-
-<p align="center">
-  <img src="DigitalCommunication/figures/eye_pattern.jpg" width="550" alt="不同通道頻寬下的眼圖">
-  <br>
-  通道頻寬 W 越小，ISI 越嚴重、眼圖越閉合；W 夠大時接近理想方波
-</p>
-
-### 功率頻譜密度
-
-16-QAM 用 periodogram 估計 PSD，多次平均後與理論 sinc² 頻譜比較，並比較不同 symbol 時間 T。
-
-程式：[`QAM_16_psd_Sf.m`](DigitalCommunication/QAM_16_psd_Sf.m)
-
-<p align="center">
-  <img src="DigitalCommunication/figures/QAM16_PSD.jpg" width="550" alt="16-QAM 功率頻譜密度">
-  <br>
-  200 次平均後與理論頻譜吻合，主瓣位於 ±f<sub>c</sub> = ±3 MHz；T 從 1 μs 拉長到 4 μs，主瓣寬度（2/T）跟著變窄
-</p>
-
-<details>
-<summary>完整檔案列表（15 個檔案）</summary>
-
-| 檔案 | 說明 |
-|---|---|
-| [`ASKFSK_wave.m`](DigitalCommunication/ASKFSK_wave.m) | ASK、FSK 的 bit stream 與調變波形 |
-| [`QAM_8_wave.m`](DigitalCommunication/QAM_8_wave.m) | 8-QAM 調變波形 |
-| [`ASK_error.m`](DigitalCommunication/ASK_error.m) | ASK 經 matched filter 解調，在 bit 結束處取樣判決；比較兩種 T<sub>b</sub> 下的模擬 BER 與理論 Q 函數 |
-| [`FSK_error.m`](DigitalCommunication/FSK_error.m) | FSK 經 matched filter 解調；比較兩種 T<sub>b</sub> 下的模擬 BER 與理論 Q 函數 |
-| [`integrate_dump_receiver.m`](DigitalCommunication/integrate_dump_receiver.m) | Integrate and dump receiver，用 10<sup>5</sup> 個 bit 模擬 antipodal 訊號，觀察 BER 隨 N<sub>0</sub>、振幅、T<sub>b</sub> 的變化 |
-| [`QPSK_error.m`](DigitalCommunication/QPSK_error.m) | QPSK：passband 波形 → correlator 取得 I/Q → 內積判決，SER 與理論比較 |
-| [`QAM_16_error.m`](DigitalCommunication/QAM_16_error.m) | 16-QAM：passband 波形 → correlator 取得 I/Q → 最小距離判決，SER 與理論比較 |
-| [`MPSK_constellation.m`](DigitalCommunication/MPSK_constellation.m) | 8-PSK 在 AWGN 下的星座圖（改 `M` 可換成其他階數） |
-| [`QAM_16_constellation.m`](DigitalCommunication/QAM_16_constellation.m) | 16-QAM 在 AWGN 下的星座圖 |
-| [`QPSK_decision_region.m`](DigitalCommunication/QPSK_decision_region.m) | QPSK 的 MAP 決策區域（程式內含等機率與不等機率兩組事前機率，目前畫的是不等機率） |
-| [`QAM_16_psd_Rtau.m`](DigitalCommunication/QAM_16_psd_Rtau.m) | 16-QAM PSD：先算自相關再做 FFT，與理論比較 |
-| [`QAM_16_psd_Sf.m`](DigitalCommunication/QAM_16_psd_Sf.m) | 16-QAM PSD：periodogram 平均，與理論比較 |
-| [`eye_pattern.m`](DigitalCommunication/eye_pattern.m) | 不同通道頻寬下的眼圖 |
-| [`DSP_filterdesign_FIR.m`](DigitalCommunication/DSP_filterdesign_FIR.m) | 用 `filterDesigner` 設計的 FIR 濾波器，畫出振幅響應與 group delay，並印出 H(z) |
-| [`DSP_filterdesign_IIR.m`](DigitalCommunication/DSP_filterdesign_IIR.m) | 用 `filterDesigner` 設計的 IIR 濾波器，畫出振幅響應與 group delay，並印出 H(z) |
-
-</details>
+→ [詳細說明與完整檔案列表](DigitalCommunication/README.md)
 
 ## 環境需求
 

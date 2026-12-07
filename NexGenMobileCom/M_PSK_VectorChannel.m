@@ -13,7 +13,7 @@ for i = 1:4
     % s = bi2de(reshape(bits,k,[]).','left-msb');
     % x = pskmod(s,M,0);
 
-    s = randi([0 M-1],1,10000);   
+    s = randi([0 M-1],1,100000);   
     x = pskmod(s,M,0);
 
     BER = zeros(1,21);
@@ -26,7 +26,7 @@ for i = 1:4
     semilogy(0:20,BER,colors{i});
     hold on;
 end
-ylim([1e-7 1])
+ylim([1e-5 1])
 xlabel('SNR (dB)');
 ylabel('BER');
 grid;
